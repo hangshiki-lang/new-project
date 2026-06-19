@@ -13,10 +13,39 @@
         <p class="eyebrow">FITMATCH CLUB</p>
         <h1 id="screenTitle">인기 운동 동호회</h1>
       </div>
-      <div class="profile-chip" aria-label="현재 MBTI">
-        <span id="headerMbti">INFJ</span>
+      <div class="header-actions">
+        <div class="profile-chip" aria-label="현재 MBTI">
+          <span id="headerMbti">INFJ</span>
+        </div>
+        <button class="ghost-button" id="signOutButton" type="button" hidden>로그아웃</button>
       </div>
     </header>
+
+    <section class="auth-panel" id="authPanel">
+      <div>
+        <p class="eyebrow">MEMBER ACCESS</p>
+        <h2>이메일로 로그인하고 내 운동 프로필을 동기화하세요.</h2>
+      </div>
+      <form class="auth-form" id="authForm">
+        <label class="field-group" for="authName">
+          <span>이름</span>
+          <input id="authName" name="authName" type="text" autocomplete="name" placeholder="회원가입 시 사용" maxlength="16">
+        </label>
+        <label class="field-group" for="authEmail">
+          <span>이메일</span>
+          <input id="authEmail" name="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label class="field-group" for="authPassword">
+          <span>비밀번호</span>
+          <input id="authPassword" name="authPassword" type="password" autocomplete="current-password" placeholder="6자 이상" minlength="6" required>
+        </label>
+        <div class="auth-actions">
+          <button class="save-button" type="submit" data-mode="signin">로그인</button>
+          <button class="secondary-button" type="button" id="signUpButton">회원가입</button>
+        </div>
+        <p class="save-status" id="authStatus" role="status"></p>
+      </form>
+    </section>
 
     <section class="screen is-active" id="homeScreen" data-title="인기 운동 동호회">
       <div class="hero-panel">
@@ -25,16 +54,16 @@
           <h2>나와 맞는 운동 루틴을 함께 만들 팀을 찾아보세요.</h2>
         </div>
         <div class="hero-stat">
-          <strong>84%</strong>
-          <span>평균 매칭 만족도</span>
+          <strong id="clubCount">0</strong>
+          <span>실시간 동호회</span>
         </div>
       </div>
 
       <div class="filter-row" role="tablist" aria-label="동호회 카테고리 필터">
         <button class="filter-button is-active" type="button" data-category="all">전체</button>
-        <button class="filter-button" type="button" data-category="running">러닝</button>
-        <button class="filter-button" type="button" data-category="climbing">클라이밍</button>
-        <button class="filter-button" type="button" data-category="hiking">등산</button>
+        <button class="filter-button" type="button" data-category="러닝">러닝</button>
+        <button class="filter-button" type="button" data-category="클라이밍">클라이밍</button>
+        <button class="filter-button" type="button" data-category="등산">등산</button>
       </div>
 
       <div class="club-list" id="clubList" aria-live="polite"></div>
@@ -111,6 +140,6 @@
     </button>
   </nav>
 
-  <script defer type="text/javascript" src="/main.js"></script>
+  <script type="module" src="/main.js"></script>
 </body>
 </html>
