@@ -1,14 +1,116 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+  <title>FitMatch Club</title>
+  <link href="/style.css" rel="stylesheet">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div>
+        <p class="eyebrow">FITMATCH CLUB</p>
+        <h1 id="screenTitle">인기 운동 동호회</h1>
+      </div>
+      <div class="profile-chip" aria-label="현재 MBTI">
+        <span id="headerMbti">INFJ</span>
+      </div>
+    </header>
+
+    <section class="screen is-active" id="homeScreen" data-title="인기 운동 동호회">
+      <div class="hero-panel">
+        <div>
+          <p class="hero-kicker">오늘의 추천</p>
+          <h2>나와 맞는 운동 루틴을 함께 만들 팀을 찾아보세요.</h2>
+        </div>
+        <div class="hero-stat">
+          <strong>84%</strong>
+          <span>평균 매칭 만족도</span>
+        </div>
+      </div>
+
+      <div class="filter-row" role="tablist" aria-label="동호회 카테고리 필터">
+        <button class="filter-button is-active" type="button" data-category="all">전체</button>
+        <button class="filter-button" type="button" data-category="running">러닝</button>
+        <button class="filter-button" type="button" data-category="climbing">클라이밍</button>
+        <button class="filter-button" type="button" data-category="hiking">등산</button>
+      </div>
+
+      <div class="club-list" id="clubList" aria-live="polite"></div>
+    </section>
+
+    <section class="screen" id="matchScreen" data-title="MBTI 매칭 추천">
+      <div class="match-summary">
+        <p class="eyebrow">MATCH SIGNAL</p>
+        <h2><span id="matchMbti">INFJ</span> 유형에게 잘 맞는 파트너</h2>
+        <p id="matchCopy">프로필에서 MBTI를 저장하면 추천이 바로 갱신됩니다.</p>
+      </div>
+
+      <div class="section-head">
+        <h3>추천 멤버</h3>
+        <span id="memberCount">0명</span>
+      </div>
+      <div class="match-list" id="memberList"></div>
+
+      <div class="section-head">
+        <h3>추천 동호회</h3>
+        <span>호환도 기준</span>
+      </div>
+      <div class="match-list" id="matchedClubList"></div>
+    </section>
+
+    <section class="screen" id="profileScreen" data-title="프로필 설정">
+      <form class="profile-form" id="profileForm">
+        <label class="field-group" for="userName">
+          <span>이름</span>
+          <input id="userName" name="userName" type="text" autocomplete="name" placeholder="예: 지민" maxlength="16">
+        </label>
+
+        <fieldset class="field-group">
+          <legend>선호 운동</legend>
+          <div class="choice-grid" id="sportChoices">
+            <label class="choice-card">
+              <input type="checkbox" name="sports" value="러닝">
+              <span>러닝</span>
+            </label>
+            <label class="choice-card">
+              <input type="checkbox" name="sports" value="클라이밍">
+              <span>클라이밍</span>
+            </label>
+            <label class="choice-card">
+              <input type="checkbox" name="sports" value="등산">
+              <span>등산</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="field-group" for="mbtiSelect">
+          <span>MBTI</span>
+          <select id="mbtiSelect" name="mbtiSelect"></select>
+        </label>
+
+        <button class="save-button" type="submit">프로필 저장</button>
+        <p class="save-status" id="saveStatus" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="주요 화면">
+    <button class="nav-button is-active" type="button" data-target="homeScreen">
+      <span class="nav-icon nav-icon-home" aria-hidden="true"></span>
+      <span>홈</span>
+    </button>
+    <button class="nav-button" type="button" data-target="matchScreen">
+      <span class="nav-icon nav-icon-match" aria-hidden="true"></span>
+      <span>매칭</span>
+    </button>
+    <button class="nav-button" type="button" data-target="profileScreen">
+      <span class="nav-icon nav-icon-profile" aria-hidden="true"></span>
+      <span>프로필</span>
+    </button>
+  </nav>
+
   <script defer type="text/javascript" src="/main.js"></script>
 </body>
 </html>
